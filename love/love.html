@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="love.css">
+    <title>Gửi Hoàng Ngọc Quỳnh!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* CSS Bổ trợ */
+        .letters { position: fixed; transition: 10s linear; z-index: 99; cursor: pointer; }
+        .element { position: absolute; pointer-events: none; transition: 1s; font-size: 20px; }
+        #bgMusic { display: none; }
+
+        /* Nút Mở quà phong cách Button */
+        .gift-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #ff4d6d;
+            color: white !important;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            position: relative;
+            z-index: 99999 !important;
+            pointer-events: auto !important;
+            cursor: pointer;
+            transition: 0.5s;
+            border: 2px solid #fff;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Hiệu ứng mờ dần toàn trang khi chuyển link */
+        .fade-out {
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="preloading">
+    <audio id="bgMusic" loop>
+        <source src="../mu1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="wrapper" id="main-content">
+        <div class="formInput">
+            <div class="boxHands">
+                <div class="handsCat"><img src="../image/handsCat.png" alt=""></div>
+                <h1>Welcome</h1>
+            </div>
+            <div class="boxSlider">
+                <div class="listSlider">
+                    <div class="slider"><img src="https://sf-static.upanhlaylink.com/img/image_20260309273288dc9cdca83fcff4520ffd131d72.jpg" alt=""></div>
+                    <div class="slider"><img src="https://sf-static.upanhlaylink.com/img/image_20260309a4d06496dfde3561862431dbc2c4a281.jpg" alt=""></div>
+                </div>
+                <div class="left"><i class="fa-solid fa-chevron-left"></i></div>
+                <div class="right"><i class="fa-solid fa-chevron-right"></i></div>
+            </div>
+            <div class="boxHandsInput">
+                <div class="handsCatImgInput"><img src="../image/handsCat.png" alt=""></div>
+                <input type="text" id="inputField" placeholder="Đang chờ..." readonly>
+            </div>
+            <div class="buttonLove">
+                <div class="cricleBtn"></div>
+                <div class="button"></div>
+            </div>
+        </div>
+        
+        <div class="boxLine">
+            <div class="boxCar"><img src="../image/car.gif" alt=""></div>
+            <div class="boxHeart">
+                <div class="heart1"></div><div class="heart2"></div><div class="heart3"></div>
+                <div class="heart4"></div><div class="heart5"></div><div class="heart6"></div>
+            </div>
+            <div class="ground-line">
+                <div><span class="line1"></span><span class="line2"></span><span class="line3"></span><span class="line4"></span><span class="line5"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loadingLove">
+        <div class="rhombus"><div class="circle1"></div><div class="circle2"></div></div>
+    </div>
+
+    <div class="wrapperLetterForm" style="display: none;">
+        <div class="boxLetter">
+            <i class="fa-solid fa-xmark"></i>
+            <div class="formLetter">
+                <div class="wrapperLetter">
+                    <div class="giftbox"><div class="img"><img src="../image/giftbox.png" alt=""></div></div>
+                    <div class="textLetter">
+                        <h2></h2>
+                        <div class="contentLetter"></div>
+                    </div>
+                    <div class="mewmew1"><img src="../image/mewmew.gif" alt=""></div>
+                    <div class="mewmew2"><img src="../image/mewmew.gif" alt=""></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
+    <script>
+        $(window).on('load', function() {
+            $('.loadingLove').delay(1000).fadeOut('fast');
+
+            // 1. Trái tim theo chuột
+            document.onmousemove = function(e) {
+                let ele = document.createElement("div");
+                ele.className = "element";
+                document.body.prepend(ele);
+                ele.style.left = e.clientX + 'px';
+                ele.style.top = e.clientY + 'px';
+                setTimeout(() => {
+                    let dX = (Math.random() - 0.5) * 200;
+                    let dY = (Math.random() - 0.5) * 200;
+                    ele.style.transform = `translate(${dX}px, ${dY}px) scale(0.1)`;
+                    ele.style.opacity = 0;
+                    ele.innerHTML = "💗";
+                    setTimeout(() => ele.remove(), 1000);
+                }, 10);
+            };
+
+            // 2. Gõ tên
+            const targetName = "Hoàng Ngọc Quỳnh";
+            let nameIdx = 0;
+            function typeName() {
+                if (nameIdx < targetName.length) {
+                    $('#inputField').val($('#inputField').val() + targetName.charAt(nameIdx++));
+                    setTimeout(typeName, 150);
+                } else {
+                    setTimeout(() => {
+                        $(".buttonLove").css("transform", "translateY(0%)");
+                        setTimeout(() => { 
+                            $(".cricleBtn").css("transform", "scale(1)").html("💗");
+                            $(".buttonLove").css("width", "120px");
+                            $(".button").css({"transform": "translateX(25px)", "width": "calc(100% - 25px)", "height": "30px"}).html("Nhận thư");
+                        }, 1000);
+                    }, 500);
+                }
+            }
+            setTimeout(typeName, 2000);
+
+            // 3. Click nút nhận thư
+            $(".buttonLove").click(function() {
+                document.getElementById("bgMusic").play().catch(() => {});
+                let heartInterval = setInterval(() => {
+                    let letter = document.createElement("div");
+                    letter.className = "letters";
+                    letter.innerHTML = '<img src="../image/letters.png" width="40">';
+                    document.body.prepend(letter);
+                    letter.style.left = Math.floor(Math.random() * 90) + "%";
+                    letter.style.top = "-10%";
+                    setTimeout(() => { letter.style.top = "110%"; }, 100);
+                    setTimeout(() => { letter.remove(); }, 10000);
+
+                    letter.onclick = function() {
+                        clearInterval(heartInterval);
+                        $(".wrapperLetterForm").fadeIn();
+                        startLetterTyping();
+                    };
+                }, 600);
+            });
+
+            // 4. Nội dung thư & Hiệu ứng chuyển trang
+            const message = "Mình biết là có rất nhiều cách để nói lên tình cảm của mình, nhưng mình muốn gửi đến bạn một món quà nhỏ này như một lời chúc và cũng là một cách để mình thể hiện tình cảm dành cho bạn. Chúc bạn có một ngày thật tuyệt vời!";
+            
+            function startLetterTyping() {
+                let j = 0;
+                $(".textLetter h2").text("Gửi Hoàng Ngọc Quỳnh!");
+                $(".contentLetter").empty();
+
+                function typeContent() {
+                    if (j < message.length) {
+                        $(".contentLetter").append(message[j++]);
+                        setTimeout(typeContent, 50);
+                    } else {
+                        setTimeout(() => {
+                            const btn = $('<a href="#" class="gift-btn">🎁 Mở quà bí mật 🎁</a>');
+                            $(".contentLetter").append(btn);
+
+                            // Xử lý sự kiện click chuyển trang có Fade Out
+                            btn.click(function(e) {
+                                e.preventDefault(); // Chặn chuyển trang ngay lập tức
+                                $('body').addClass('fade-out'); // Thêm hiệu ứng mờ dần
+                                
+                                setTimeout(() => {
+                                    window.location.href = "https://tranbab.github.io/hap/galaxy.html";
+                                }, 1500); // Đợi 1.5s (khớp với CSS) rồi mới chuyển link
+                            });
+                        }, 500);
+                    }
+                }
+                typeContent();
+            }
+
+            $(".fa-xmark").click(() => $(".wrapperLetterForm").fadeOut());
+            $(".right").click(() => $(".listSlider").append($(".slider").first()));
+            $(".left").click(() => $(".listSlider").prepend($(".slider").last()));
+        });
+    </script>
+</body>
+</html>
